@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     
+        
+        table{
+          
+            background-color: black;
+           margin-left: 500px;  
+           margin-top: 150px;
+           padding-top: 30px;
+           padding-left:30px;
+           padding-bottom: 30px;
+           padding-right: 30px;
+           border-radius: 30px;
+
+        }
+       
+       input:active {
+       transform: scale(0.95);
+       
+}
+      input{
+        cursor: pointer;
+        width: 100px;
+        height: 80px;
+        border-radius: 100px;
+        border: 50px;
+        font-size:xx-large ;
+      }
+      #result{
+        width: 410px;
+      }
+     #gray{
+      background-color: gray;
+     }
+     #orange{
+      background-color: rgb(255, 96, 38);
+      color: aliceblue;
+     }
+      
+
+    </style> 
+    </head>
+<body>
+ <table>
+   
+<tr>
+    <td>
+        <input id="result" type="text" readonly>
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <input id="gray" type="button" value="%" onclick="dis('%')">
+        <input id="gray" type="button" value="+/-" onclick="toggleSign()">
+        <input id="gray" type="button" value="C" onclick="clearOne()">
+        <input id="orange" type="button" value="AC" onclick="clr()">
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <input type="button" value="7" onclick="dis('7')">
+        <input type="button" value="8" onclick="dis('8')">
+        <input type="button" value="9" onclick="dis('9')">
+        <input  id="orange" type="button" value="/" onclick="dis('/')">
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <input type="button" value="4" onclick="dis('4')">
+        <input type="button" value="5" onclick="dis('5')">
+        <input type="button" value="6" onclick="dis('6')">
+        <input  id="orange" type="button" value="-" onclick="dis('-')">
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <input type="button" value="1" onclick="dis('1')">
+        <input type="button" value="2" onclick="dis('2')">
+        <input type="button" value="3" onclick="dis('3')">
+        <input  id="orange" type="button" value="+" onclick="dis('+')">
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <input type="button" value="*" onclick="dis('*')">
+        <input type="button" value="0" onclick="dis('0')">
+        <input type="button" value="." onclick="dis('.')">
+        <input id="orange"type="button" value="=" onclick="solve()">
+    </td>
+</tr>
+</table>
+<script>
+let result = document.getElementById("result");
+
+function dis(value) {
+    result.value += value;
+}
+
+function solve() {
+    result.value = eval(result.value);
+}
+
+function clr() {
+    result.value = "";
+}
+
+function toggleSign() {
+    if (result.value) {
+        result.value = result.value * -1;
+    }
+}
+function clearOne() {
+    let display = document.getElementById("result");
+    display.value = display.value.slice(0, -1);
+}
+</script>
+  
+</body>
+</html>
